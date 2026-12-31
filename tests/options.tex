@@ -1,0 +1,10 @@
+% Las opciones de la clase, y \lexquote* seguida de texto. Lo usa tools/check.sh.
+\documentclass[10pt,oneside,a4paper,color=false,version={3.2},bibfile=other.bib]{smbook}
+\begin{document}
+\mainmatter
+\chapter{Opciones}
+\typeout{size \csname f@size\endcsname, color \ifsmcolor yes\else no\fi}
+\clearpage
+% the character after the star form was lost before 1.1.0
+Uno \lexquote*{sedere}, dos (\lexquote*{stare}) \citeabbr{Benary1914}.
+\end{document}

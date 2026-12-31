@@ -34,17 +34,25 @@ Or put `smbook.cls` and `smmacros.sty` next to the document.
 ## Use
 
 ```latex
-\def\SMVersion{1.0.1}
-\documentclass{smbook}
+\documentclass[version=1.1.0]{smbook}
 \begin{document}
 ...
 \end{document}
 ```
 
-`\SMVersion` is the version that the footer shows, and it must be defined. The
-bibliography is always read from a file named `BibTradSM.bib`. The size of the
-type is 12 points and the paper is letter. For a version without colours, change
-`\smcolortrue` to `\smcolorfalse` in the class.
+Options of the class:
+
+| Option | Default | What it does |
+|---|---|---|
+| `version=...` | none | The version that the footer shows. `\def\SMVersion{...}` before the class does the same. |
+| `bibfile=...` | `BibTradSM.bib` | The file of the bibliography. |
+| `color=false` | `true` | Prints without colours. Inside the document, `\smcolorfalse` and `\smcolortrue` switch them for a part of the text. |
+| `10pt`, `11pt`, `12pt`, `14pt` | `12pt` | Size of the type. |
+| `oneside`, `twoside` | `twoside` | Equal pages, or left and right ones. |
+| `draft` | `final` | Shows the labels, the language of each quotation and the lines that are too long. |
+
+Any other option goes to memoir: `a4paper`, for example, instead of the letter
+paper.
 
 ```sh
 cd example

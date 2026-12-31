@@ -6,7 +6,7 @@
 % SPDX-License-Identifier: GPL-3.0-or-later
 
 \ProvidesPackage{smmacros}
-        [2026/12/31 v1.0.1 Macros for smbook]
+        [2026/12/31 v1.1.0 Macros for smbook]
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -103,12 +103,9 @@
 % #2: text
 \NewDocumentCommand{\lexquote}{s m}
 {%
-  \def\mylex{\textcsc{\textup{#2}}}%
-  \mylex%
-  \IfBooleanTF{#1}%
-  {%
-    \index[lex]{\mylex}%
-  }%
+  \textcsc{\textup{#2}}%
+  % \IfBooleanT, not TF: without a second branch it ate the next character
+  \IfBooleanT{#1}{\index[lex]{\textcsc{\textup{#2}}}}%
 }
 
 % -------------------- indentedpar ---------------------
@@ -118,19 +115,6 @@
       \setlength\leftmargin{28pt}}%
   \item[]\small\ignorespaces}
   {\end{list}}
-
-
-% -------------------- myverse ---------------------
-% \NewDocumentEnvironment{myverse}{}
-% {\begin{list}{}%
-%     {\setlength\rightmargin{28pt}%
-%       \setlength\leftmargin{28pt}}%
-%   \item[]\small\ignorespaces}
-%   {\end{list}}
-% \NewDocumentEnvironment{myverse}{}
-% {\begin{verse}%
-%     \small}
-%   {\end{verse}}
 
 
 % --------------- smparnum -----------------

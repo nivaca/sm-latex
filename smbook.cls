@@ -3,19 +3,48 @@
 % Copyright (C) 2023-2026 Nicolas Vaughan <nicolasvaughan@proton.me>
 % SPDX-License-Identifier: GPL-3.0-or-later
 
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
 \ProvidesClass{smbook}
-        [2026/12/31 v1.0.1 smbook class]
-
-\LoadClass[12pt,
-twoside,
-% draft,
-final,
-]{memoir}
+        [2026/12/31 v1.1.0 smbook class]
 
 
-\newif\ifsmcolor % use colors? 
-% \smcolorfalse
+%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%%%%      options     %%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%% 
+% \smcolorfalse y \smcolortrue valen también dentro del documento.
+\newif\ifsmcolor
 \smcolortrue
+\newif\ifsm@draft
+\newcommand*{\sm@size}{12pt}
+\newcommand*{\sm@sides}{twoside}
+\newcommand*{\sm@bibfile}{BibTradSM.bib}
+% The version in the footer; a \def before the class is respected.
+\providecommand*{\SMVersion}{}
+
+\DeclareKeys[smbook]{
+  color    .if    = smcolor,
+  draft    .if    = sm@draft,
+  final    .ifnot = sm@draft,
+  version  .store = \SMVersion,
+  bibfile  .store = \sm@bibfile,
+  10pt     .code  = \renewcommand*{\sm@size}{10pt},
+  11pt     .code  = \renewcommand*{\sm@size}{11pt},
+  12pt     .code  = \renewcommand*{\sm@size}{12pt},
+  14pt     .code  = \renewcommand*{\sm@size}{14pt},
+  oneside  .code  = \renewcommand*{\sm@sides}{oneside},
+  twoside  .code  = \renewcommand*{\sm@sides}{twoside},
+}
+% lo demás (a4paper, openany...) es para memoir
+\DeclareUnknownKeyHandler[smbook]{\PassOptionsToClass{\CurrentOption}{memoir}}
+\ProcessKeyOptions[smbook]
+
+\ifsm@draft
+  \PassOptionsToClass{draft}{memoir}
+\else
+  \PassOptionsToClass{final}{memoir}
+\fi
+\PassOptionsToClass{\sm@size,\sm@sides}{memoir}
+\LoadClass{memoir}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -29,34 +58,19 @@ spanish .minimal .nolists .nolayout .noshorthands .noquoting .uppernames .tabla
 ]{babel}
 
 
-
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
 %%%% fonts      %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
 \RequirePackage{fontspec}
 \defaultfontfeatures{Ligatures=TeX, Scale=MatchLowercase}
-\setmainfont[Ligatures=Common,
-Numbers = OldStyle,
-% BoldFont = {* SemiBold},
-% BoldItalicFont = {* SemiBold Italic}, 
-SmallCapsFeatures = {LetterSpace=5},
-ItalicFeatures = {Scale=1},
-]%
-% {LinuxLibertineO}
-% {GaramondLibre} % más oscura que ebg
-% {EBGaramond}
-% {Junicode}
-% {TeXGyrePagellaX}
-% {SourceSerifPro}
-{LibertinusSerif} % sin espacios!
-% {PalatinoLinotype}
-
-
-% \babelfont[greek]{rm}{CMU Serif}
+\setmainfont{LibertinusSerif}[ % sin espacios, o LuaLaTeX no la halla
+  Ligatures = Common,
+  Numbers = OldStyle,
+  SmallCapsFeatures = {LetterSpace=5},
+  % without this, MatchLowercase also scales the italics
+  ItalicFeatures = {Scale=1},
+]
 \babelfont[greek]{rm}{LibertinusSerif}
-% \babelfont[greek]{rm}{Galatia Sil}
-% \babelfont[greek]{rm}{GFSDidot}
-% \babelfont[greek]{rm}{Palatino Linotype}
 
 % by file name: luaotfload does not find this font by its family name
 \setmonofont[Scale=MatchLowercase,
@@ -68,7 +82,6 @@ BoldItalicFont = *-BoldItalic,
 ]{JetBrainsMonoNLNerdFontMono}
 
 
-
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
 %%%%    microtype     %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -78,22 +91,16 @@ tracking=true,
 expansion=true,
 protrusion=true,
 final]{microtype}
-% \SetTracking{encoding = *, shape = sc}{25}
-% \SetTracking[context = notracking, ]{encoding = *}{0}
-% \SetTracking[context = largetracking, ]{encoding = *}{75}
-
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
 %%%%  load packages   %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
 \RequirePackage[autostyle=false,
-  style=british, %mexican
+  style=british,
   maxlevel=4]{csquotes}
 \RequirePackage{latexcolors}
-\RequirePackage{xparse}
 \RequirePackage{etoolbox}
-% \RequirePackage[margin=3cm]{geometry}
 \RequirePackage{graphicx}
 \RequirePackage{relsize}
 \RequirePackage{booktabs}
@@ -103,30 +110,22 @@ final]{microtype}
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
 %%%%     settings     %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
-\righthyphenmin=62
-\lefthyphenmin=62
 \clubpenalty=9996
 \widowpenalty=9999
 \brokenpenalty=4991
 \predisplaypenalty=10000
 \postdisplaypenalty=1549
 \displaywidowpenalty=1602
-\flushbottom
 \raggedbottom
 \midsloppy
-% \parindent=0pt
 \parindent=14pt
 \frenchspacing
 \linespread{1.2}
-
-% Widow Control
-\RequirePackage{lua-widow-control}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
 %%%%   chapterstyle   %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
-\makeatletter
 \makechapterstyle{smtrad}{%
   \chapterstyle{default}
   \setlength{\beforechapskip}{4em \@plus 1ex \@minus .2ex}
@@ -137,8 +136,6 @@ final]{microtype}
   \renewcommand*{\afterchapternum}{}
   \renewcommand*{\printchaptertitle}[1]{\LARGE\itshape##1}
   \renewcommand*{\afterchaptertitle}{\vskip3\onelineskip}}
-\chapterstyle{smtrad}
-\makeatother
 
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
 %%%% section style   %%%%
@@ -149,12 +146,10 @@ final]{microtype}
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
 %%%% pagestyle     %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
-\makeatletter
 \makepagestyle{smtrad}
 \newcommand*{\@smtradmarks}{%
   \nouppercaseheads
   \createmark{chapter}{both}{nonumber}{}{}
-  % \createmark{section}{right}{nonumber}{}{}
   \createplainmark{toc}{both}{\contentsname}
   \createplainmark{lof}{both}{\listfigurename}
   \createplainmark{lot}{both}{\listtablename}
@@ -164,20 +159,20 @@ final]{microtype}
 \makepsmarks{smtrad}{\@smtradmarks}
 \makeevenhead{smtrad}{}{\leftmark}{}
 \makeoddhead{smtrad}{}{\rightmark}{}
-\makeatother
 
 % % FOOTER ----------------------------------
 
-\newcommand*{\SMVerCmd}{{%
-    \tiny%
-    \ifsmcolor\color{darkred}\fi%
-    v.~\SMVersion}}
+% nada si el documento no dice su versión
+\newcommand*{\SMVerCmd}{%
+  \ifdefempty{\SMVersion}{}{{%
+      \tiny%
+      \ifsmcolor\color{darkred}\fi%
+      v.~\SMVersion}}}
 % la licencia, a la derecha del pie; se cambia redefiniendo \CCURL
 \newcommand*{\CCURL}{{\tiny\href{https://www.gnu.org/licenses/gpl-3.0.html}{GPL-3.0-or-later}}}
 
 \makeevenfoot{smtrad}{\SMVerCmd}{\thepage}{\CCURL}
 \makeoddfoot{smtrad}{\SMVerCmd}{\thepage}{\CCURL}
-
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -196,12 +191,11 @@ final]{microtype}
 \aliaspagestyle{part}{empty}
 
 
+% the style of the class, from the first page
 \AtBeginDocument{%
-  \chapterstyle{smtrad} %
-  \pagestyle{smtrad} %
+  \chapterstyle{smtrad}%
+  \pagestyle{smtrad}%
 }
-
-
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -216,21 +210,14 @@ final]{microtype}
 \renewcommand*{\cftpartaftersnumb}{\quad}
 \setlength{\cftbeforechapterskip}{6pt}
 \setlength{\cftbeforesectionskip}{0pt}
-% \setlength{\cftbeforefigureskip}{0pt}
-% \setlength{\cftbeforetableskip}{0pt}
 \cftsetindents{section}{1.5em}{2.2em}
-% \cftsetindents{figure}{0em}{3.0em}
-% \cftsetindents{table}{0em}{3.0em}
 \setrmarg{3.55em}
 \setpnumwidth{2em}
 \AtEndDocument{\addtocontents{toc}{\par}}
 \AtEndDocument{\addtocontents{lof}{\par}}
-% \AtEndDocument{\addtocontents{lot}{\par}}
 \setsecnumdepth{chapter}
 \maxsecnumdepth{chapter}
 \settocdepth{chapter}
-
-
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -245,29 +232,25 @@ backref=true,
 indexing=cite,
 ]{biblatex-chicago}
 
-\addbibresource{BibTradSM.bib}
+\addbibresource{\sm@bibfile}
 
 
 \DeclareCiteCommand{\citeabbr}
-{%\usebibmacro{cite:init}%
-  \usebibmacro{prenote}}%
+{\usebibmacro{prenote}}%
 {\usebibmacro{citeindex}%
   \printtext[bibhyperref]{{\textcsc{\printfield{shorttitle}}}}}%
 {\multicitedelim}%
 {\usebibmacro{postnote}}
 
 \DeclareCiteCommand*{\citeabbr}[\mkbibparens]
-{%\usebibmacro{cite:init}%
-  \usebibmacro{prenote}}%
+{\usebibmacro{prenote}}%
 {\usebibmacro{citeindex}%
   \printtext[bibhyperref]{{\textcsc{\printfield{shorttitle}}}}}%
 {\multicitedelim}%
 {\usebibmacro{postnote}}
 
 \newcommand*{\sv}{s.v.}
-% \newcommand*{\sv}{s.v.\ifcsundef{isdot}{\relax}{\isdot}}
 \newcommand*{\svv}{s.vv.}
-% \newcommand*{\svv}{s.vv.\ifcsundef{isdot}{\relax}{\isdot}}
 
 \DeclareFieldFormat{shorttitle}{\textcsc{#1}}
 
@@ -284,16 +267,16 @@ indexing=cite,
 \urlstyle{tt}
 
 
-
-
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
 %%%%       debug      %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
-\RequirePackage{ifdraft}
-\ifdraft%
-  {\newcommand*{\ShL}{%
-      \sidepar{{\ifsmcolor\color{ballblue}\fi\tiny\languagename}}}}%
-  {\newcommand*{\ShL}{\relax}}
+% En borrador, la lengua de cada cita sale al margen.
+\ifsm@draft
+  \newcommand*{\ShL}{%
+    \sidepar{{\ifsmcolor\color{ballblue}\fi\tiny\languagename}}}
+\else
+  \newcommand*{\ShL}{\relax}
+\fi
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -344,21 +327,17 @@ indexing=cite,
 %%%%     footnote     %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 \renewcommand*{\thefootnote}{\fnsymbol{footnote}}
-% \RequirePackage[perpage]{footmisc}
 \RequirePackage[perpage]{zref}
 \zmakeperpage{footnote}
-
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
 %%%%       debug      %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%% 
-\ifdraft%
-  {%
-    \RequirePackage[inline]{showlabels}%
-    \renewcommand{\showlabelfont}{\tiny\ifsmcolor\color{darkred}\fi}%
-  }%
-  {\relax}%
+\ifsm@draft
+  \RequirePackage[inline]{showlabels}
+  \renewcommand{\showlabelfont}{\tiny\ifsmcolor\color{darkred}\fi}
+\fi
 
 
   \endinput

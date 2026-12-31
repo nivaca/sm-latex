@@ -34,17 +34,25 @@ También basta poner `smbook.cls` y `smmacros.sty` junto al documento.
 ## Uso
 
 ```latex
-\def\SMVersion{1.0.1}
-\documentclass{smbook}
+\documentclass[version=1.1.0]{smbook}
 \begin{document}
 ...
 \end{document}
 ```
 
-`\SMVersion` es la versión que aparece al pie, y hay que definirla. La
-bibliografía se lee siempre de un archivo llamado `BibTradSM.bib`. El cuerpo es
-de 12 puntos y el papel, carta. Para una versión sin colores, cámbiese
-`\smcolortrue` por `\smcolorfalse` en la clase.
+Opciones de la clase:
+
+| Opción | Por defecto | Qué hace |
+|---|---|---|
+| `version=...` | ninguna | La versión que aparece al pie. Lo mismo hace `\def\SMVersion{...}` antes de la clase. |
+| `bibfile=...` | `BibTradSM.bib` | El archivo de la bibliografía. |
+| `color=false` | `true` | Imprime sin colores. Dentro del documento, `\smcolorfalse` y `\smcolortrue` los quitan y los ponen en una parte del texto. |
+| `10pt`, `11pt`, `12pt`, `14pt` | `12pt` | Cuerpo de la letra. |
+| `oneside`, `twoside` | `twoside` | Páginas iguales, o distintas la izquierda y la derecha. |
+| `draft` | `final` | Muestra las etiquetas, la lengua de cada cita y las líneas demasiado largas. |
+
+Cualquier otra opción pasa a memoir: `a4paper`, por ejemplo, en vez del papel
+carta.
 
 ```sh
 cd example
