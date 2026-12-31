@@ -1,0 +1,38 @@
+% Muestra de las órdenes de smbook y smmacros.
+% Compilar con: latexmk -lualatex example.tex
+\def\SMVersion{1.0.0}
+\documentclass{smbook}
+
+\begin{document}
+\mainmatter
+
+\part{Primera parte}
+
+\chapter{Prólogo}
+
+\smparnum{1}\smlabel{p1}\linum{1}Como el rey \Nombre{Salomón}\index[names]{Salomón}
+estuviera sobre el trono, vio a un hombre llamado Marcolfo.%
+\footnote{Una nota al pie.}
+
+\chapter{Comentario}
+
+\section{¶1.1}
+
+\linumcom{1}\textbf{estuviera}:\space\smlabel{n1}El latín dice
+\MyQ{latin}{q1}{cum staret}, y no \MyQ{latin}{}{\lexquote*{sedere}}.%
+\absep
+Cf. \MyC{latin}{c1}{omnia tempora tempus habent,}{todos los tiempos tienen su
+tiempo}{(\VulgCit{ecc3_1}{Ecl 3:1})}, \MyQ{greek}{}{λόγος},
+\MyQ{welsh}{}{gofyn}, \MyQ{italian}{}{giorno} y \MyQ{spanish}{}{día}.
+
+Véase la \hyperref[n1]{nota anterior}, \MS{W}{W}, \ED{A}{A} y
+\Title{Vulgata}{Vulgata} (\citeabbr[12]{Benary1914}). Falta algo: \elipsis.
+
+\begin{indentedpar}
+Femina deformis, \caesura{} tenebrarum subdita formis.
+\end{indentedpar}
+
+\texttt{abc \textbf{abc} \textit{abc} \textbf{\textit{abc}}}
+
+\printbibliography
+\end{document}

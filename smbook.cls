@@ -1,5 +1,10 @@
+% smbook: a class for annotated translations and their commentary
+%
+% Copyright (C) 2023-2026 Nicolas Vaughan <nicolasvaughan@proton.me>
+% SPDX-License-Identifier: GPL-3.0-or-later
+
 \ProvidesClass{smbook}
-        [2023/07/13 smbook class]
+        [2026/12/30 v1.0.0 smbook class]
 
 \LoadClass[12pt,
 twoside,
@@ -19,7 +24,7 @@ final,
 \RequirePackage[english, german, french,
 % greek,
 greek.polytonic,
-welsh, french, medievallatin,
+welsh, medievallatin,
 spanish .minimal .nolists .nolayout .noshorthands .noquoting .uppernames .tabla
 ]{babel}
 
@@ -181,40 +186,13 @@ final]{microtype}
 \renewcommand{\partnamefont}{\normalfont\huge}
 \renewcommand{\partnumfont}{\normalfont\huge}
 \renewcommand{\parttitlefont}{\normalfont\huge}
-\renewcommand{\printpartname}{\partnamefont \partname}
+% only the title, in small capitals, on a page without header or footer
+\renewcommand{\printpartname}{}
 \renewcommand{\partnamenum}{}
 \renewcommand{\printpartnum}{}
-\renewcommand{\printparttitle}[1]{\parttitlefont #1}
-\renewcommand{\mempartinfo}[3]{}
-\renewcommand{\mempartstarinfo}[1]{}
-
-\makeatletter
-\long\def\@part[#1]#2{%
-  \M@gettitle{#1}%
-  \def\f@rtoc{#1}%
-  \@nameuse{part@f@rtoc@before@write@hook}%
-  % \phantomsection
-  \MakeLinkTarget{}
-  \mempreaddparttotochook
-  \ifnum \c@secnumdepth >-2\relax
-    \refstepcounter{part}%
-    \addcontentsline{toc}{part}%
-    {\protect\partnumberline{\thepart}\f@rtoc}%
-    \mempartinfo{\thepart}{\f@rtoc}{#2}%
-  \else
-    \addcontentsline{toc}{part}{\f@rtoc}%
-    \mempartinfo{}{\f@rtoc}{#2}%
-  \fi
-  \mempostaddparttotochook
-  \partmark{#1}%
-  {\centering
-    \interlinepenalty \@M
-    \parskip\z@
-    \normalfont\thispagestyle{empty}
-    \printparttitle{\textsc{\MakeTextUppercase{#2}}}\par}%
-    % \printparttitle{\textcsc#2}\par}%
-  \@endpart}
-\makeatother
+\renewcommand{\midpartskip}{}
+\renewcommand{\printparttitle}[1]{\parttitlefont\textsc{\MakeTextUppercase{#1}}}
+\aliaspagestyle{part}{empty}
 
 
 \AtBeginDocument{%
