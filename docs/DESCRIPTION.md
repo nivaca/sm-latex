@@ -5,7 +5,7 @@ sm-latex is a LaTeX class, `smbook.cls`, and a package of macros,
 `smmacros.sty`, for annotated translations. I, Nicolas Vaughan, made them from
 2023 on for my Spanish translation of the *Dialogue of Solomon and Marcolf*,
 whose LaTeX comes from TEI files by means of XSLT. Here I explain how it was
-made, in 6 stages.
+made, in 7 stages.
 
 It is free software, under the GNU General Public License, version 3 or later.
 The class is built on memoir, and loads babel, fontspec, microtype, csquotes,
@@ -66,15 +66,30 @@ the class too, I decided to put everything, texts and programs, under the GPL,
 version 3 or later. Version 1.0.1 prints this licence in the footer. A document
 with another licence redefines `\CCURL`.
 
+7. Options, and a fault
+-----------------------
+
+The class had never read its options: `10pt` or `oneside` had no effect, and
+nobody was told. For version 1.1.0 I gave it real ones, with the system that
+LaTeX has now for this (`\DeclareKeys`), and took out what was repeated or
+without effect, such as the lines against hyphenation, which babel undid. I had
+also taken out a scale of 1 for the italics that looked useless; the comparison
+of the pages showed that it was not, and it is back with a comment.
+
+When I read the macros again I found that `\lexquote*` ate the character after
+it, because a conditional lacked its second branch. In the translation it did no
+harm, as a brace always follows it there.
+
 Testing
 -------
 
-There is one script, `tools/check.sh`. It compiles the example with LuaLaTeX and
-biber in a temporary folder, and looks in the log and the PDF for what usually
+There is one script, `tools/check.sh`. It compiles the example and a second
+document, `tests/options.tex`, with LuaLaTeX and biber in a temporary folder. It
+checks in the second one the options of the class and `\lexquote*`, and looks in the log and the PDF for what usually
 fails: characters that are not in the font, references without target, the four
 shapes of the typewriter font, the size of the paper and eight pieces of text,
 the licence of the footer among them.
 The part page was compared with the former one, image by image, and 52 pages of
 the translation were compiled with the new class without errors. The class and
-the macros are 2 files, of some 660 lines. The tool for Zenodo brings its own 28
+the macros are 2 files, of some 630 lines. The tool for Zenodo brings its own 28
 tests.

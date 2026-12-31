@@ -1,4 +1,4 @@
-# sm-latex 1.0.1: descripción
+# sm-latex 1.1.0: descripción
 
 ## Análisis
 
@@ -18,17 +18,24 @@ de escribir para la hoja de estilo.
 Son dos archivos. `smbook.cls` decide el aspecto (lenguas, fuentes, títulos,
 pies, bibliografía, índices, enlaces) y `smmacros.sty` contiene las órdenes que
 aparecen en el texto. La clase carga el paquete, de modo que un documento solo
-necesita `\documentclass{smbook}`.
+necesita `\documentclass{smbook}`. Las opciones (versión, archivo de bibliografía,
+colores, cuerpo, borrador) tienen valores por defecto, y las que la clase no
+conoce pasan a memoir.
 
 Las órdenes reciben la lengua y la etiqueta como argumentos, aunque vayan vacías:
-así la hoja de estilo escribe siempre la misma forma. La bibliografía tiene un
-nombre fijo, `BibTradSM.bib`, porque la clase se hizo para un solo libro.
+así la hoja de estilo escribe siempre la misma forma. La bibliografía se
+llama `BibTradSM.bib` si no se dice otra cosa, porque la clase se hizo para un
+solo libro.
 
 ## Implementación
 
 Está escrita en LaTeX, para LuaLaTeX, sobre la clase memoir. Usa babel para las
 lenguas, fontspec, microtype, csquotes, biblatex-chicago con biber, zref e
-hyperref. Son unas 660 líneas.
+hyperref. Son unas 630 líneas.
+
+### Opciones
+
+Se declaran con `\DeclareKeys`, del propio LaTeX, sin otro paquete.
 
 ### Citas
 
@@ -56,7 +63,8 @@ sus archivos, porque LuaLaTeX no la halla por el nombre de la familia.
 
 ## Validación
 
-`tools/check.sh` compila la muestra en una carpeta temporal y busca caracteres
+`tools/check.sh` compila en una carpeta temporal la muestra y un documento que
+prueba las opciones y `\lexquote*`, y busca caracteres
 que falten en la fuente, remisiones sin blanco, las cuatro formas de la letra de
 máquina, el tamaño del papel y ocho fragmentos de texto en el PDF, entre ellos la licencia del pie. Las portadas
 de parte se compararon, imagen por imagen, con las de la versión anterior, sin
