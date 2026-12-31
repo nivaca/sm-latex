@@ -1,4 +1,4 @@
-# sm-latex 1.0.0: descripción
+# sm-latex 1.0.1: descripción
 
 ## Análisis
 
@@ -44,6 +44,11 @@ enlace llevaría al comienzo de la sección.
 
 Se componen con las órdenes que memoir da para ello, sin redefinir las internas.
 
+### Licencia al pie
+
+El pie de cada página nombra la GPL, versión 3 o posterior, con un enlace a su
+texto. Si el documento lleva otra licencia, basta con redefinir `\CCURL`.
+
 ### Fuentes
 
 El texto va en Libertinus Serif. La letra de máquina se carga por el nombre de
@@ -53,7 +58,7 @@ sus archivos, porque LuaLaTeX no la halla por el nombre de la familia.
 
 `tools/check.sh` compila la muestra en una carpeta temporal y busca caracteres
 que falten en la fuente, remisiones sin blanco, las cuatro formas de la letra de
-máquina, el tamaño del papel y siete fragmentos de texto en el PDF. Las portadas
+máquina, el tamaño del papel y ocho fragmentos de texto en el PDF, entre ellos la licencia del pie. Las portadas
 de parte se compararon, imagen por imagen, con las de la versión anterior, sin
 una sola diferencia, y se compilaron 52 páginas de la traducción sin errores.
 

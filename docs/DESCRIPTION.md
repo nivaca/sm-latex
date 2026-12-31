@@ -5,7 +5,7 @@ sm-latex is a LaTeX class, `smbook.cls`, and a package of macros,
 `smmacros.sty`, for annotated translations. I, Nicolas Vaughan, made them from
 2023 on for my Spanish translation of the *Dialogue of Solomon and Marcolf*,
 whose LaTeX comes from TEI files by means of XSLT. Here I explain how it was
-made, in 5 stages.
+made, in 6 stages.
 
 It is free software, under the GNU General Public License, version 3 or later.
 The class is built on memoir, and loads babel, fontspec, microtype, csquotes,
@@ -57,13 +57,23 @@ example, the check, the documentation and the licence. The source of each
 version goes also to Zenodo, which gives it a DOI, with the tool of my other
 programs (`tools/zenodo.py`).
 
+6. One licence
+--------------
+
+The footer of the pages named the licence of my translation, CC BY-NC-SA, while
+the class was under the GPL. When I set the Latin edition of the *Dialogue* with
+the class too, I decided to put everything, texts and programs, under the GPL,
+version 3 or later. Version 1.0.1 prints this licence in the footer. A document
+with another licence redefines `\CCURL`.
+
 Testing
 -------
 
 There is one script, `tools/check.sh`. It compiles the example with LuaLaTeX and
 biber in a temporary folder, and looks in the log and the PDF for what usually
 fails: characters that are not in the font, references without target, the four
-shapes of the typewriter font, the size of the paper and seven pieces of text.
+shapes of the typewriter font, the size of the paper and eight pieces of text,
+the licence of the footer among them.
 The part page was compared with the former one, image by image, and 52 pages of
 the translation were compiled with the new class without errors. The class and
 the macros are 2 files, of some 660 lines. The tool for Zenodo brings its own 28
