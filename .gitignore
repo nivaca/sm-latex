@@ -2,3 +2,7 @@ auto
 dist/
 build/
 __pycache__/
+# Lo que deja latexmk al compilar la muestra
+example/*
+!example/example.tex
+!example/BibTradSM.bib
