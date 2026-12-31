@@ -172,7 +172,8 @@ final]{microtype}
     \tiny%
     \ifsmcolor\color{darkred}\fi%
     v.~\SMVersion}}
-\newcommand*{\CCURL}{{\tiny\href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{CC BY-NC-SA 4.0}}}
+% la licencia, a la derecha del pie; se cambia redefiniendo \CCURL
+\newcommand*{\CCURL}{{\tiny\href{https://www.gnu.org/licenses/gpl-3.0.html}{GPL-3.0-or-later}}}
 
 \makeevenfoot{smtrad}{\SMVerCmd}{\thepage}{\CCURL}
 \makeoddfoot{smtrad}{\SMVerCmd}{\thepage}{\CCURL}

@@ -101,6 +101,5 @@ Este programa es software libre: puede redistribuirse y modificarse según los
 términos de la Licencia Pública General de GNU, publicada por la Free Software
 Foundation, en su versión 3 o (a elección de cada cual) cualquier versión
 posterior (GPL-3.0-or-later). No tiene garantía alguna. El texto completo está
-en [LICENSE](LICENSE). La licencia que nombra el pie de página (CC BY-NC-SA) es
-la de mi traducción, no la de estos archivos; para cambiarla, redefínase
-`\CCURL`.
+en [LICENSE](LICENSE). El pie de página nombra esta misma licencia; si el
+texto lleva otra, redefínase `\CCURL`.

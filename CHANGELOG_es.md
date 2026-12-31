@@ -8,6 +8,8 @@ Los cambios notables de sm-latex. Los paquetes están en las
 - Cada versión se deposita también en Zenodo, con un DOI (`tools/zenodo.py`, el
   último paso de `tools/release.sh`). La primera es la 1.0.0:
   10.5281/zenodo.25817515.
+- El pie de página nombra la GPL-3.0-or-later en vez de CC BY-NC-SA 4.0
+  (`\CCURL` en `smbook.cls`).
 
 ## 1.0.0 — 2026-12-30
 
