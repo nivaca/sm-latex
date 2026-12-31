@@ -3,6 +3,12 @@
 All notable changes to sm-latex. The packages are in the
 [releases on GitHub](https://github.com/nivaca/sm-latex/releases).
 
+## Unreleased
+
+- Each version is also deposited on Zenodo, with a DOI (`tools/zenodo.py`, the
+  last step of `tools/release.sh`). The first one there is 1.0.0:
+  10.5281/zenodo.25817515.
+
 ## 1.0.0 — 2026-12-30
 
 First version: the class `smbook.cls` and the macros of `smmacros.sty`, in use

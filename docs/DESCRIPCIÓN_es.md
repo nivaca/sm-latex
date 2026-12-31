@@ -66,7 +66,8 @@ fuentes Libertinus Serif y JetBrainsMonoNL Nerd Font Mono. No usa internet.
 ## Ambiente
 
 Fue desarrollado en Fedora con Emacs. El código y las versiones publicadas están
-en https://github.com/nivaca/sm-latex. Se instala copiando los dos archivos en el
+en https://github.com/nivaca/sm-latex, y el código de cada versión, también en
+Zenodo (https://doi.org/10.5281/zenodo.25817515). Se instala copiando los dos archivos en el
 árbol personal de TeX (`TEXMFHOME`) o junto al documento, y la muestra se compila
 con `latexmk -lualatex example.tex`. No guarda ajustes fuera de la propia clase.
 La licencia es la GPL, versión 3 o posterior; el autor, Nicolas Vaughan

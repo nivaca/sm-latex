@@ -89,6 +89,10 @@ resultado. Los cambios de cada versión están en
 [CHANGELOG_es.md](CHANGELOG_es.md), y la descripción del proyecto, en
 [docs/DESCRIPCIÓN_es.md](docs/DESCRIPCIÓN_es.md).
 
+El código de cada versión se guarda también en Zenodo, firmado:
+[10.5281/zenodo.25817515](https://doi.org/10.5281/zenodo.25817515) (este DOI lleva
+siempre a la versión más nueva).
+
 ## Licencia
 
 Copyright (C) 2023-2026 Nicolas Vaughan <nicolasvaughan@proton.me>

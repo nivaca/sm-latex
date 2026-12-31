@@ -23,6 +23,9 @@ for f in CHANGELOG.md CHANGELOG_es.md; do
 done
 git rev-parse -q --verify "refs/tags/v$version" >/dev/null && die "tag v$version exists"
 
+# Sin token de Zenodo fallaría al final, con la versión ya en GitHub.
+[ "$publish" != --publish ] || python3 tools/zenodo.py check-token
+
 step "Compile the example"
 tools/check.sh
 
@@ -54,6 +57,8 @@ cp "$out/$zip" dist/
 step "Tag and push"
 git tag --sign --local-user "$key" -m "$name $version" "v$version"
 git tag --verify "v$version"
+# Collected before the push, so that a bad signature stops everything.
+python3 tools/zenodo.py collect --tag "v$version"
 git push origin main "v$version"
 
 step "GitHub release"
@@ -61,3 +66,7 @@ step "GitHub release"
 awk -v v="## $version — " 'index($0, v) == 1 {p = 1; next} /^## / {p = 0} p' CHANGELOG.md >build/notes.md
 gh release create "v$version" --repo "nivaca/$name" --title "$name $version" \
   --notes-file build/notes.md "$out"/*
+
+step "Zenodo"
+python3 tools/zenodo.py upload --publish
+rm -rf build/zenodo

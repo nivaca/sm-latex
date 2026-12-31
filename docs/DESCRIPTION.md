@@ -53,7 +53,9 @@ uses now this variant, by the names of its files.
 For version 1.0.0 I took out a copy of the command `\@part` of memoir, with
 a few changes of mine. The same page can be made with the commands that
 memoir offers for it, and the result is equal to the last pixel. I added the
-example, the check, the documentation and the licence.
+example, the check, the documentation and the licence. The source of each
+version goes also to Zenodo, which gives it a DOI, with the tool of my other
+programs (`tools/zenodo.py`).
 
 Testing
 -------
@@ -64,4 +66,5 @@ fails: characters that are not in the font, references without target, the four
 shapes of the typewriter font, the size of the paper and seven pieces of text.
 The part page was compared with the former one, image by image, and 52 pages of
 the translation were compiled with the new class without errors. The class and
-the macros are 2 files, of some 660 lines.
+the macros are 2 files, of some 660 lines. The tool for Zenodo brings its own 28
+tests.

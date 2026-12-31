@@ -88,6 +88,10 @@ the document and add the three signs.
 result. The changes of each version are in [CHANGELOG.md](CHANGELOG.md), and
 [docs/DESCRIPTION.md](docs/DESCRIPTION.md) tells how the class was made.
 
+The source of each version is also kept on Zenodo, signed:
+[10.5281/zenodo.25817515](https://doi.org/10.5281/zenodo.25817515) (this DOI always
+leads to the newest version).
+
 ## License
 
 Copyright (C) 2023-2026 Nicolas Vaughan <nicolasvaughan@proton.me>
