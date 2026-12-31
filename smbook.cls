@@ -53,7 +53,14 @@ ItalicFeatures = {Scale=1},
 % \babelfont[greek]{rm}{GFSDidot}
 % \babelfont[greek]{rm}{Palatino Linotype}
 
-\setmonofont[Scale=MatchLowercase]{JetBrainsMonoNL}
+% by file name: luaotfload does not find this font by its family name
+\setmonofont[Scale=MatchLowercase,
+Extension = .ttf,
+UprightFont = *-Regular,
+BoldFont = *-Bold,
+ItalicFont = *-Italic,
+BoldItalicFont = *-BoldItalic,
+]{JetBrainsMonoNLNerdFontMono}
 
 
 
