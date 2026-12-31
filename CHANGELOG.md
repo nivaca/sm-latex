@@ -3,13 +3,13 @@
 All notable changes to sm-latex. The packages are in the
 [releases on GitHub](https://github.com/nivaca/sm-latex/releases).
 
-## Unreleased
+## 1.0.1 — 2026-12-31
 
 - Each version is also deposited on Zenodo, with a DOI (`tools/zenodo.py`, the
   last step of `tools/release.sh`). The first one there is 1.0.0:
   10.5281/zenodo.25817515.
 - The footer of the pages names the GPL-3.0-or-later instead of CC BY-NC-SA
-  4.0 (`\CCURL` in `smbook.cls`).
+  4.0 (`\CCURL` in `smbook.cls`), and `tools/check.sh` checks it.
 
 ## 1.0.0 — 2026-12-30
 

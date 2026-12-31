@@ -29,7 +29,7 @@ grep -q '612 x 792' <(pdfinfo example.pdf) || bad "the page is not letter size"
 
 # Texto de cada orden que debe verse en el PDF
 text=$(pdftotext example.pdf - | tr -s '[:space:]' ' ')
-for words in 'PRIMERA PARTE' 'Prólogo' 'cum staret' '‘todos los tiempos' 'λόγος' 'Benary' '[…]'; do
+for words in 'PRIMERA PARTE' 'Prólogo' 'cum staret' '‘todos los tiempos' 'λόγος' 'Benary' '[…]' 'GPL-3.0-or-later'; do
   grep -qiF -- "$words" <<<"$text" || bad "not in the PDF: $words"
 done
 

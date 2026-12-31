@@ -34,7 +34,7 @@ Or put `smbook.cls` and `smmacros.sty` next to the document.
 ## Use
 
 ```latex
-\def\SMVersion{1.0.0}
+\def\SMVersion{1.0.1}
 \documentclass{smbook}
 \begin{document}
 ...

@@ -4,7 +4,7 @@
 % SPDX-License-Identifier: GPL-3.0-or-later
 
 \ProvidesClass{smbook}
-        [2026/12/30 v1.0.0 smbook class]
+        [2026/12/31 v1.0.1 smbook class]
 
 \LoadClass[12pt,
 twoside,
