@@ -64,7 +64,7 @@ latexmk -lualatex example.tex
 | Macro | What it does |
 |---|---|
 | `\MyQ{language}{label}{text}` | A quotation in the line: between quotation marks if it is in Spanish, in italics if not (Greek stays upright). The language is a name of babel; if it is empty, Spanish. |
-| `\MyC{language}{label}{original}{translation}{reference}` | A quotation with its translation and reference. The language can't be empty; the last two can. |
+| `\MyC{language}{label}{original}{translation}{reference}` | A quotation with its translation and reference. The language cannot be empty; the last two can. |
 | `\smlabel{label}` | A label that a link can reach. |
 | `\smparnum{n}`, `\linum{n}`, `\linumcom{n}` | Number of the paragraph, in the margin; of the line, in the text; and of the line in the commentary. |
 | `\smparag{n}{label}` | Starts a paragraph with its number and label. |
